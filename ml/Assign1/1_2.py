@@ -1,3 +1,4 @@
+# Qeustion 1.2 : Multi-Layer Neural Network (MLNN) for Regression on Noisy Data
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -60,6 +61,24 @@ def train_mlnn(x, y, hidden_units, lr, seed=2026, max_epochs=15000, tol=1e-6):
         prev_sse = sse
 
     return (W1, b1, W2, b2)
+
+configs = [(3, 0.05), (3, 0.01), (12, 0.05), (12, 0.01)]
+models = {}
+
+plt.figure(figsize=(10, 6))
+for h, lr in configs:
+    params, hist = train_mlnn(x_norm, y_train, h, lr)
+    models[(h, lr)] = params
+    plt.plot(hist, label=f"H={h}, lr={lr} (Final SSE={hist[-1]:.2f})")
+    print(f"H={h:2d}, lr={lr:.2f} -> Epochs={len(hist):5d}, Final Noisy SSE={hist[-1]:.4f}")
+
+plt.yscale("log")
+plt.xlabel("Epoch")
+plt.ylabel("Training SSE (log scale)")
+plt.title("2.1 MLNN Training Convergence")
+plt.legend()
+plt.grid(True)
+plt.show()
 
 def predict_mlnn(params, x_norm_vals):
     W1, b1, W2, b2 = params
